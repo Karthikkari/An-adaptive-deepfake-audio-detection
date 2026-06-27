@@ -1,0 +1,849 @@
+<!-- frontend/adaptive.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learning - Deepfake Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ============================================
+           ROOT VARIABLES
+        ============================================ */
+        :root {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --bg-card-header: #1f2b47;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c5d6;
+            --text-muted: #8892a0;
+            --accent-primary: #667eea;
+            --accent-secondary: #764ba2;
+            --success: #51cf66;
+            --danger: #ff6b6b;
+            --warning: #ffd43b;
+            --info: #74c0fc;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ============================================
+           BASE STYLES
+        ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+        ============================================ */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-primary) !important;
+            font-weight: 600;
+        }
+
+        p, span, label, small, li {
+            color: var(--text-secondary);
+        }
+
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        a {
+            color: var(--accent-primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--accent-secondary);
+        }
+
+        /* ============================================
+           NAVBAR
+        ============================================ */
+        .navbar {
+            background: rgba(0, 0, 0, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: var(--text-primary) !important;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-secondary) !important;
+            padding: 10px 20px;
+            transition: all 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--text-primary) !important;
+        }
+
+        /* ============================================
+           CARDS
+        ============================================ */
+        .card {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            background: var(--bg-card-header) !important;
+            border-bottom: 1px solid var(--border-color) !important;
+            padding: 20px 25px;
+            color: var(--text-primary) !important;
+        }
+
+        .card-header h5,
+        .card-header h6 {
+            color: var(--text-primary) !important;
+            margin: 0;
+        }
+
+        .card-body {
+            padding: 25px;
+            color: var(--text-primary) !important;
+        }
+
+        .card-body h5,
+        .card-body h6 {
+            color: var(--text-primary) !important;
+        }
+
+        .card-body ol li {
+            color: var(--text-secondary) !important;
+        }
+
+        /* ============================================
+           FORMS
+        ============================================ */
+        .form-control {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid var(--border-color) !important;
+            color: var(--text-primary) !important;
+            border-radius: 10px;
+            padding: 12px 15px;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.15) !important;
+            border-color: var(--accent-primary) !important;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2) !important;
+            color: var(--text-primary) !important;
+        }
+
+        .form-label {
+            color: var(--text-primary) !important;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-control[type="file"] {
+            padding: 10px;
+        }
+
+        .form-control[type="file"]::file-selector-button {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .form-control[type="file"]::file-selector-button:hover {
+            background: var(--accent-secondary);
+        }
+
+        /* ============================================
+           BUTTONS
+        ============================================ */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-outline-primary {
+            border-color: var(--accent-primary) !important;
+            color: var(--accent-primary) !important;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--accent-primary) !important;
+            color: white !important;
+        }
+
+        .btn-outline-success {
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .btn-outline-success:hover,
+        .btn-check:checked + .btn-outline-success {
+            background: var(--success) !important;
+            color: white !important;
+        }
+
+        .btn-outline-danger {
+            border-color: var(--danger) !important;
+            color: var(--danger) !important;
+        }
+
+        .btn-outline-danger:hover,
+        .btn-check:checked + .btn-outline-danger {
+            background: var(--danger) !important;
+            color: white !important;
+        }
+
+        .btn-group .btn {
+            padding: 12px 20px;
+        }
+
+        /* ============================================
+           STATS
+        ============================================ */
+        .stat-mini {
+            background: rgba(102, 126, 234, 0.15);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-primary) !important;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--text-secondary) !important;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* ============================================
+           TABLES
+        ============================================ */
+        .table {
+            color: var(--text-primary) !important;
+            margin-bottom: 0;
+        }
+
+        .table-dark {
+            background: transparent !important;
+        }
+
+        .table-dark th {
+            background: var(--bg-card-header) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border-color) !important;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        .table-dark td {
+            background: transparent !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-color) !important;
+            padding: 12px 15px;
+        }
+
+        .table-hover tbody tr:hover td {
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: var(--text-primary) !important;
+        }
+
+        /* ============================================
+           ALERTS
+        ============================================ */
+        .alert-success {
+            background: rgba(81, 207, 102, 0.15) !important;
+            border: 1px solid rgba(81, 207, 102, 0.5) !important;
+            color: var(--success) !important;
+            border-radius: 12px;
+        }
+
+        .alert-danger {
+            background: rgba(255, 107, 107, 0.15) !important;
+            border: 1px solid rgba(255, 107, 107, 0.5) !important;
+            color: var(--danger) !important;
+            border-radius: 12px;
+        }
+
+        .alert-info {
+            background: rgba(102, 126, 234, 0.15) !important;
+            border: 1px solid rgba(102, 126, 234, 0.5) !important;
+            color: var(--info) !important;
+            border-radius: 12px;
+        }
+
+        .alert-warning {
+            background: rgba(255, 212, 59, 0.15) !important;
+            border: 1px solid rgba(255, 212, 59, 0.5) !important;
+            color: var(--warning) !important;
+            border-radius: 12px;
+        }
+
+        /* ============================================
+           BADGES
+        ============================================ */
+        .badge {
+            padding: 8px 15px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+
+        .badge.bg-success {
+            background: var(--success) !important;
+        }
+
+        .badge.bg-danger {
+            background: var(--danger) !important;
+        }
+
+        .badge.bg-primary {
+            background: var(--accent-primary) !important;
+        }
+
+        /* ============================================
+           ADAPTATION HISTORY
+        ============================================ */
+        .adaptation-history {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .history-item strong {
+            color: var(--text-primary) !important;
+        }
+
+        .history-item small {
+            color: var(--text-muted) !important;
+        }
+
+        /* ============================================
+           INFO CARD
+        ============================================ */
+        .info-card {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+        }
+
+        .info-card h5 {
+            color: var(--text-primary) !important;
+        }
+
+        .info-card ol {
+            padding-left: 20px;
+        }
+
+        .info-card li {
+            color: var(--text-secondary) !important;
+            margin-bottom: 10px;
+        }
+
+        /* ============================================
+           SPINNER
+        ============================================ */
+        .spinner-border {
+            color: var(--accent-primary) !important;
+        }
+
+        /* ============================================
+           SCROLLBAR
+        ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-secondary);
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            background: rgba(0, 0, 0, 0.5) !important;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: var(--text-muted) !important;
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 768px) {
+            .stat-number {
+                font-size: 1.8rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn-group .btn {
+                border-radius: 10px !important;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-shield-alt me-2"></i>Deepfake Detector
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/detect">Detection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/adaptive">Adaptive Learning</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 100px;">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h1><i class="fas fa-brain me-3"></i>Adaptive Learning</h1>
+                <p class="mt-3">Help the system learn new deepfake generators using one-shot learning</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Adaptation Form -->
+            <div class="col-lg-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Submit New Sample</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="adaptForm">
+                            <div class="mb-4">
+                                <label class="form-label">Audio File</label>
+                                <input type="file" class="form-control" id="adaptFile" 
+                                       accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a,.webm" required>
+                                <small class="text-muted mt-2 d-block">Upload a sample audio file</small>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">True Label</label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="trueLabel" 
+                                           id="labelReal" value="real" required>
+                                    <label class="btn btn-outline-success" for="labelReal">
+                                        <i class="fas fa-check-circle me-2"></i>Real Audio
+                                    </label>
+                                    
+                                    <input type="radio" class="btn-check" name="trueLabel" 
+                                           id="labelFake" value="fake">
+                                    <label class="btn btn-outline-danger" for="labelFake">
+                                        <i class="fas fa-times-circle me-2"></i>Deepfake
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">Generator Name (Optional)</label>
+                                <input type="text" class="form-control" id="generatorName" 
+                                       placeholder="e.g., ElevenLabs, WaveGlow, XTTS">
+                                <small class="text-muted mt-2 d-block">Name of the deepfake generator if known</small>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100" id="adaptBtn">
+                                <i class="fas fa-paper-plane me-2"></i>Submit for Adaptation
+                            </button>
+                        </form>
+                        
+                        <!-- Adaptation Result -->
+                        <div id="adaptResult" class="mt-4 d-none">
+                            <div class="alert" id="adaptAlert">
+                                <span id="adaptMessage"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="card info-card">
+                    <div class="card-body">
+                        <h5 class="mb-4"><i class="fas fa-info-circle me-2"></i>How One-Shot Learning Works</h5>
+                        <ol class="mb-0">
+                            <li>Upload an audio sample with its correct label</li>
+                            <li>The system extracts embedding features using Siamese network</li>
+                            <li>Reference embeddings are updated using momentum averaging</li>
+                            <li>Prototypical network adapts to recognize similar patterns</li>
+                            <li>No full model retraining required!</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Panel -->
+            <div class="col-lg-6">
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Adaptation Status</h5>
+                        <button class="btn btn-sm btn-outline-primary" id="refreshStatus">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- Loading -->
+                        <div id="statusLoading" class="text-center py-3 d-none">
+                            <div class="spinner-border spinner-border-sm" role="status"></div>
+                            <span class="ms-2">Loading...</span>
+                        </div>
+                        
+                        <div id="statusContent">
+                            <!-- Stats -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-6">
+                                    <div class="stat-mini">
+                                        <div class="stat-number" id="totalAdaptations">0</div>
+                                        <div class="stat-label">Total Adaptations</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-mini">
+                                        <div class="stat-number" id="knownGenerators">0</div>
+                                        <div class="stat-label">Known Generators</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Known Generators -->
+                            <h6 class="mb-3"><i class="fas fa-list me-2"></i>Known Generators</h6>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Generator</th>
+                                            <th>Samples</th>
+                                            <th>Last Update</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="generatorsTable">
+                                        <tr>
+                                            <td colspan="3" class="text-center">No data available</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Recent Adaptations -->
+                            <h6 class="mt-4 mb-3"><i class="fas fa-history me-2"></i>Recent Adaptations</h6>
+                            <div id="adaptationHistory" class="adaptation-history">
+                                <p class="text-center">No recent adaptations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Tips -->
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="mb-3"><i class="fas fa-lightbulb me-2 text-warning"></i>Quick Tips</h6>
+                        <ul class="mb-0" style="padding-left: 20px;">
+                            <li class="mb-2">Submit samples from new generators to improve detection</li>
+                            <li class="mb-2">Higher quality audio produces better embeddings</li>
+                            <li class="mb-2">Label samples accurately for best results</li>
+                            <li>Multiple samples per generator improve accuracy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4">
+        <div class="container">
+            <p class="text-center mb-0">&copy; 2024 Adaptive Deepfake Audio Detection. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ============================================================================
+        // CONFIGURATION
+        // ============================================================================
+        const API_URL = window.location.origin;
+
+        console.log('🧠 Adaptive Learning Page Initialized');
+        console.log('📍 API URL:', API_URL);
+
+        // ============================================================================
+        // INITIALIZATION
+        // ============================================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Load initial status
+            loadAdaptationStatus();
+            
+            // Form submission
+            document.getElementById('adaptForm')?.addEventListener('submit', handleAdaptSubmit);
+            
+            // Refresh button
+            document.getElementById('refreshStatus')?.addEventListener('click', loadAdaptationStatus);
+            
+            console.log('✓ App initialized');
+        }
+
+        // ============================================================================
+        // LOAD ADAPTATION STATUS
+        // ============================================================================
+        async function loadAdaptationStatus() {
+            const loading = document.getElementById('statusLoading');
+            const content = document.getElementById('statusContent');
+            
+            loading?.classList.remove('d-none');
+            
+            try {
+                const response = await fetch(API_URL + '/adaptation-status');
+                const status = await response.json();
+                
+                console.log('📊 Adaptation status:', status);
+                
+                // Update total adaptations
+                document.getElementById('totalAdaptations').textContent = status.total_adaptations || 0;
+                
+                // Update known generators count
+                const generators = status.known_generators || {};
+                const generatorKeys = Object.keys(generators);
+                document.getElementById('knownGenerators').textContent = generatorKeys.length;
+                
+                // Update generators table
+                const table = document.getElementById('generatorsTable');
+                if (table) {
+                    if (generatorKeys.length === 0) {
+                        table.innerHTML = '<tr><td colspan="3" class="text-center">No generators learned yet</td></tr>';
+                    } else {
+                        table.innerHTML = '';
+                        generatorKeys.forEach(name => {
+                            const info = generators[name];
+                            const lastUpdate = info.last_update ? new Date(info.last_update).toLocaleDateString() : 'N/A';
+                            table.innerHTML += `
+                                <tr>
+                                    <td><strong>${name}</strong></td>
+                                    <td><span class="badge bg-primary">${info.samples || 0}</span></td>
+                                    <td>${lastUpdate}</td>
+                                </tr>
+                            `;
+                        });
+                    }
+                }
+                
+                // Update adaptation history
+                const historyContainer = document.getElementById('adaptationHistory');
+                if (historyContainer) {
+                    const history = status.adaptation_history || [];
+                    if (history.length === 0) {
+                        historyContainer.innerHTML = '<p class="text-center">No recent adaptations</p>';
+                    } else {
+                        historyContainer.innerHTML = '';
+                        history.slice(0, 10).forEach(item => {
+                            const badgeClass = item.label === 1 || item.label === 'fake' ? 'danger' : 'success';
+                            const labelText = item.label === 1 || item.label === 'fake' ? 'Fake' : 'Real';
+                            const timestamp = item.timestamp ? new Date(item.timestamp).toLocaleString() : 'Unknown';
+                            
+                            historyContainer.innerHTML += `
+                                <div class="history-item">
+                                    <strong>${item.generator || 'Unknown Generator'}</strong>
+                                    <span class="badge bg-${badgeClass} ms-2">${labelText}</span>
+                                    <small class="d-block mt-1">${timestamp}</small>
+                                </div>
+                            `;
+                        });
+                    }
+                }
+                
+            } catch (error) {
+                console.error('❌ Failed to load status:', error);
+                document.getElementById('totalAdaptations').textContent = '-';
+                document.getElementById('knownGenerators').textContent = '-';
+            } finally {
+                loading?.classList.add('d-none');
+            }
+        }
+
+        // ============================================================================
+        // HANDLE ADAPTATION SUBMIT
+        // ============================================================================
+        async function handleAdaptSubmit(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('adaptFile');
+            const trueLabel = document.querySelector('input[name="trueLabel"]:checked');
+            const generatorName = document.getElementById('generatorName')?.value.trim();
+            const adaptBtn = document.getElementById('adaptBtn');
+            const resultDiv = document.getElementById('adaptResult');
+            const alertDiv = document.getElementById('adaptAlert');
+            const messageSpan = document.getElementById('adaptMessage');
+            
+            // Validation
+            if (!fileInput?.files[0]) {
+                showResult('danger', 'Please select an audio file');
+                return;
+            }
+            
+            if (!trueLabel) {
+                showResult('danger', 'Please select the true label (Real or Fake)');
+                return;
+            }
+            
+            // Disable button
+            if (adaptBtn) {
+                adaptBtn.disabled = true;
+                adaptBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+            }
+            
+            try {
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                formData.append('true_label', trueLabel.value);
+                if (generatorName) {
+                    formData.append('generator_name', generatorName);
+                }
+                
+                console.log('📤 Submitting adaptation:', {
+                    file: fileInput.files[0].name,
+                    label: trueLabel.value,
+                    generator: generatorName || 'N/A'
+                });
+                
+                const response = await fetch(API_URL + '/adapt-model', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                console.log('📥 Adaptation result:', result);
+                
+                if (result.success) {
+                    showResult('success', '✓ ' + (result.message || 'Model adapted successfully!'));
+                    
+                    // Reset form
+                    e.target.reset();
+                    
+                    // Reload status after a short delay
+                    setTimeout(loadAdaptationStatus, 1000);
+                } else {
+                    showResult('danger', '✗ ' + (result.error || 'Adaptation failed'));
+                }
+                
+            } catch (error) {
+                console.error('❌ Adaptation error:', error);
+                showResult('danger', '✗ Error: ' + error.message);
+            } finally {
+                // Re-enable button
+                if (adaptBtn) {
+                    adaptBtn.disabled = false;
+                    adaptBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Submit for Adaptation';
+                }
+            }
+        }
+
+        // ============================================================================
+        // SHOW RESULT
+        // ============================================================================
+        function showResult(type, message) {
+            const resultDiv = document.getElementById('adaptResult');
+            const alertDiv = document.getElementById('adaptAlert');
+            const messageSpan = document.getElementById('adaptMessage');
+            
+            if (resultDiv && alertDiv && messageSpan) {
+                alertDiv.className = 'alert alert-' + type;
+                messageSpan.textContent = message;
+                resultDiv.classList.remove('d-none');
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    resultDiv.classList.add('d-none');
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>

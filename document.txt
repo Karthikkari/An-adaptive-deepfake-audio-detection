@@ -1,0 +1,51 @@
+fingerprint in audio : 
+NOTE:
+1)The human audible frequency range is:
+	20 Hz to 20,000 Hz (20 kHz)
+	20 Hz → very low sounds (deep bass, rumble)
+	20,000 Hz (20 kHz) → very high sounds (sharp, piercing tones)
+2)if we download from web we get an .weba audio file
+3)In deepfake audio detection, CNN extracts spatial features from spectrograms, while LSTM captures temporal dependencies like speech rhythm and transitions. BiLSTM further improves this by analyzing the sequence in both forward and backward directions, helping detect subtle inconsistencies in synthesized speech
+
+
+->spectrogram - graph representation between frequency and time (x=time,y=freq)
+  ->bright spots = strong energy
+     example:(only peaks inside the window are paired for easy computation)
+  	Peak 1 → (t1 = 1.2, f1 = 1000)
+	Peak 2 → (t2 = 1.4, f2 = 2300)
+	f1 = 1000, f2 = 2300, Δt = 0.2
+		(1000 Hz → 1000, 2300 Hz → 2300, 0.2 s → 200 ms)
+	=(1000, 2300, 200)
+	
+	hash = hash_function(1000, 2300, 200)
+	hash = (f1 << 20) | (f2 << 8) | Δt
+	Fingerprint Hash = 847362918
+
+MFCC (Mel Frequency Cepstral Coefficients): https://www.geeksforgeeks.org/nlp/mel-frequency-cepstral-coefficients-mfcc-for-speech-recognition/
+->mel-scale → Human view of sound
+  ->If you look at frequency in Hertz (Hz):
+	100Hz → 200 Hz (big perceptual change)
+	5000Hz → 5100 Hz (almost no perceptual difference)
+	But in linear Hz scale, both changes are 100 Hz.
+
+	So we compress high frequencies and stretch low frequencies using Mel scale.
+	Above 1000 Hz, our ears are less sensitive to changes in frequency.
+	Librosa = used to load the audio file
+
+	Frequencies:
+		100 Hz → energy 5
+		500 Hz → energy 12
+		1000 Hz → energy 8, etc
+	output:Just numbers that represent the audio
+
+conversion of the audio into spectrogram -> spectogram to MFCC matrix -> MFCC matrix is passed to CNN -> in CNN we apply filters and generate different patterns -> we will combine this patterns into one 3 dimensional matrix -> we apply fully connected layer(since input images may vary)
+
+
+audio_utils.py: It takes a raw audio file and converts it into clean, fixed-size, model-ready(normalized and reshaped) features (like spectrograms & MFCCs).
+	check_ffmpeg():A tool that converts any audio format → WAV (standard format)
+	extract_chroma():Instead of tracking exact frequency (like 1000 Hz), we track which musical note it belongs to.example,440 Hz → A, 880 Hz → A (higher octave)
+	augment_audio():It creates multiple modified versions of the same audio to increase training data.(faster by .1x,slower.1x, etc)
+
+data_loader.py:
+	Siamese Network:A Siamese Network is a neural network that compares two inputs and learns.Are these two things similar or different. Instead of predicting: real vs fake directly 		❌ It predicts: similar (1),different(0)
+	prepare_data.py:Prepare train, validation, and test sets from synthetic data.

@@ -1,0 +1,487 @@
+{
+  "known_generators": {
+    "real": {
+      "samples": 0,
+      "last_update": null
+    },
+    "fake_standard": {
+      "samples": 0,
+      "last_update": null
+    },
+    "generator_20260314_191224": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:12:24.848535",
+      "label": 1
+    },
+    "generator_20260314_192421": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:24:21.872073",
+      "label": 1
+    },
+    "generator_20260314_192441": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:24:41.599776",
+      "label": 1
+    },
+    "generator_20260314_192510": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:25:10.596097",
+      "label": 1
+    },
+    "generator_20260314_193033": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:30:33.731926",
+      "label": 1
+    },
+    "generator_20260314_193057": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:30:57.549846",
+      "label": 1
+    },
+    "generator_20260314_193646": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:36:46.927807",
+      "label": 1
+    },
+    "generator_20260314_193735": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:37:35.544260",
+      "label": 1
+    },
+    "generator_20260314_193805": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:38:05.693854",
+      "label": 1
+    },
+    "generator_20260314_193834": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:38:35.094884",
+      "label": 1
+    },
+    "GPT-4o": {
+      "samples": 1,
+      "last_update": "2026-03-14T19:41:45.441956",
+      "label": 1
+    },
+    "gpt": {
+      "samples": 1,
+      "last_update": "2026-04-08T20:33:35.068296",
+      "label": 1
+    },
+    "generator_20260403_120343": {
+      "samples": 1,
+      "last_update": "2026-04-03T12:03:44.526720",
+      "label": 0
+    },
+    "generator_20260403_184252": {
+      "samples": 1,
+      "last_update": "2026-04-03T18:42:52.656746",
+      "label": 0
+    },
+    "generator_20260403_185037": {
+      "samples": 1,
+      "last_update": "2026-04-03T18:50:37.683091",
+      "label": 1
+    },
+    "generator_20260403_185535": {
+      "samples": 1,
+      "last_update": "2026-04-03T18:55:36.640014",
+      "label": 1
+    },
+    "generator_20260404_081558": {
+      "samples": 1,
+      "last_update": "2026-04-04T08:15:58.992951",
+      "label": 1
+    },
+    "generator_20260404_081634": {
+      "samples": 1,
+      "last_update": "2026-04-04T08:16:35.322309",
+      "label": 1
+    },
+    "generator_20260404_081722": {
+      "samples": 1,
+      "last_update": "2026-04-04T08:17:22.774001",
+      "label": 1
+    },
+    "generator_20260404_081821": {
+      "samples": 1,
+      "last_update": "2026-04-04T08:18:21.878573",
+      "label": 1
+    },
+    "generator_20260404_082101": {
+      "samples": 1,
+      "last_update": "2026-04-04T08:21:02.016062",
+      "label": 0
+    },
+    "generator_20260404_082148": {
+      "samples": 1,
+      "last_update": "2026-04-04T08:21:49.408088",
+      "label": 1
+    },
+    "generator_20260404_100841": {
+      "samples": 1,
+      "last_update": "2026-04-04T10:08:42.325567",
+      "label": 0
+    },
+    "generator_20260404_114354": {
+      "samples": 1,
+      "last_update": "2026-04-04T11:43:55.704974",
+      "label": 1
+    },
+    "generator_20260404_114518": {
+      "samples": 1,
+      "last_update": "2026-04-04T11:45:19.048962",
+      "label": 1
+    },
+    "generator_20260404_114524": {
+      "samples": 1,
+      "last_update": "2026-04-04T11:45:25.871120",
+      "label": 1
+    },
+    "generator_20260422_101839": {
+      "samples": 1,
+      "last_update": "2026-04-22T10:18:40.338621",
+      "label": 1
+    },
+    "generator_20260422_104418": {
+      "samples": 1,
+      "last_update": "2026-04-22T10:44:19.185345",
+      "label": 1
+    },
+    "generator_20260422_104455": {
+      "samples": 1,
+      "last_update": "2026-04-22T10:44:55.596676",
+      "label": 1
+    },
+    "generator_20260422_113351": {
+      "samples": 1,
+      "last_update": "2026-04-22T11:33:52.580800",
+      "label": 0
+    },
+    "generator_20260422_113358": {
+      "samples": 1,
+      "last_update": "2026-04-22T11:33:58.838814",
+      "label": 0
+    },
+    "generator_20260422_114024": {
+      "samples": 1,
+      "last_update": "2026-04-22T11:40:25.624603",
+      "label": 0
+    },
+    "generator_20260422_114100": {
+      "samples": 1,
+      "last_update": "2026-04-22T11:41:00.870793",
+      "label": 0
+    },
+    "generator_20260422_114106": {
+      "samples": 1,
+      "last_update": "2026-04-22T11:41:06.942662",
+      "label": 0
+    },
+    "generator_20260422_122005": {
+      "samples": 1,
+      "last_update": "2026-04-22T12:20:06.472521",
+      "label": 0
+    },
+    "generator_20260422_122053": {
+      "samples": 1,
+      "last_update": "2026-04-22T12:20:54.121409",
+      "label": 0
+    },
+    "generator_20260506_064410": {
+      "samples": 1,
+      "last_update": "2026-05-06T06:44:11.303843",
+      "label": 1
+    },
+    "generator_20260506_064444": {
+      "samples": 1,
+      "last_update": "2026-05-06T06:44:45.502161",
+      "label": 1
+    },
+    "generator_20260508_135143": {
+      "samples": 1,
+      "last_update": "2026-05-08T13:51:44.711245",
+      "label": 0
+    }
+  },
+  "adaptation_history": [
+    {
+      "timestamp": "2026-03-14T19:12:24.848535",
+      "generator": "generator_20260314_191224",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:24:21.872073",
+      "generator": "generator_20260314_192421",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:24:41.599776",
+      "generator": "generator_20260314_192441",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:25:10.596097",
+      "generator": "generator_20260314_192510",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:30:33.731926",
+      "generator": "generator_20260314_193033",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:30:57.549846",
+      "generator": "generator_20260314_193057",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:36:46.927807",
+      "generator": "generator_20260314_193646",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:37:35.544260",
+      "generator": "generator_20260314_193735",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:38:05.695177",
+      "generator": "generator_20260314_193805",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:38:35.094884",
+      "generator": "generator_20260314_193834",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:39:57.195576",
+      "generator": "GPT-4o",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-03-14T19:41:45.441956",
+      "generator": "GPT-4o",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-03T11:27:56.282351",
+      "generator": "gpt",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-03T11:28:39.820769",
+      "generator": "gpt",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-03T11:30:07.389004",
+      "generator": "gpt",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-03T12:03:44.526720",
+      "generator": "generator_20260403_120343",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-03T12:07:13.669787",
+      "generator": "gpt",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-03T18:42:52.656746",
+      "generator": "generator_20260403_184252",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-03T18:50:37.683091",
+      "generator": "generator_20260403_185037",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-03T18:55:36.640014",
+      "generator": "generator_20260403_185535",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T08:15:58.992951",
+      "generator": "generator_20260404_081558",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T08:16:35.322309",
+      "generator": "generator_20260404_081634",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T08:17:22.774001",
+      "generator": "generator_20260404_081722",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T08:18:21.878573",
+      "generator": "generator_20260404_081821",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T08:19:21.374415",
+      "generator": "gpt",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T08:21:02.016062",
+      "generator": "generator_20260404_082101",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T08:21:49.408088",
+      "generator": "generator_20260404_082148",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T10:08:42.325567",
+      "generator": "generator_20260404_100841",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T11:43:55.704974",
+      "generator": "generator_20260404_114354",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T11:45:19.048962",
+      "generator": "generator_20260404_114518",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-04T11:45:25.871120",
+      "generator": "generator_20260404_114524",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-08T20:32:52.329729",
+      "generator": "gpt",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-08T20:33:35.068296",
+      "generator": "gpt",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T10:18:40.338621",
+      "generator": "generator_20260422_101839",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T10:44:19.185345",
+      "generator": "generator_20260422_104418",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T10:44:55.596676",
+      "generator": "generator_20260422_104455",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T11:33:52.580800",
+      "generator": "generator_20260422_113351",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T11:33:58.838814",
+      "generator": "generator_20260422_113358",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T11:40:25.624603",
+      "generator": "generator_20260422_114024",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T11:41:00.870793",
+      "generator": "generator_20260422_114100",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T11:41:06.942662",
+      "generator": "generator_20260422_114106",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T12:20:06.472521",
+      "generator": "generator_20260422_122005",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-04-22T12:20:54.121409",
+      "generator": "generator_20260422_122053",
+      "label": 0,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-05-06T06:44:11.303843",
+      "generator": "generator_20260506_064410",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-05-06T06:44:45.502161",
+      "generator": "generator_20260506_064444",
+      "label": 1,
+      "type": "one_shot"
+    },
+    {
+      "timestamp": "2026-05-08T13:51:44.711245",
+      "generator": "generator_20260508_135143",
+      "label": 0,
+      "type": "one_shot"
+    }
+  ],
+  "confidence_threshold": 0.7,
+  "adaptation_threshold": 0.5
+}
